@@ -1,0 +1,32 @@
+program ::= { statement } EOF
+
+function ::= "function" IDENT "(" [ params ] ")" block
+params ::= IDENT { "," IDENT }
+
+block ::= "{" { statement } "}"
+
+statement ::= assign ";"
+              | if_stmt
+              | while_stmt
+              | return_stmt
+              | function
+
+assign ::= IDENT "=" expr
+              | IDENT ("+=" | "-=" | "&=" | "|=") expr
+
+if_stmt ::= "if" "(" expr ")" block
+                { "elif" "(" expr ")" block }
+                [ "else" block ]
+
+while_stmt ::= "while" "(" expr ")" block
+
+return_stmt ::= "return" "(" [ expr ] ")" ";"
+
+expr ::= logical_or
+logical_or ::= logical_and { "|" logical_and }
+logical_and ::= equality { "&" equality }
+equality ::= relational { ("==" | "!=") relational }
+relational ::= additive { ("<" | ">" | "<=" | ">=") additive }
+additive ::= unary { ("+" | "-") unary }
+unary ::= ("-" | "!") unary | primary
+primary ::= NUMBER | IDENT | "(" expr ")"
